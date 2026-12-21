@@ -470,8 +470,9 @@ export function TechnicalSlide() {
               <p className="mt-4 text-grey">
                 Our FSAE team&apos;s custom exhaust header has an irregular bend with no constant radius and an uneven
                 3-bolt flange, so it couldn&apos;t be drawn accurately with simple lines and arcs. I 3D-scanned the real
-                pipe, took caliper measurements (38.9 mm OD, 37.4 mm ID), and used Claude, connected directly to
-                SolidWorks on my laptop, to turn the scan into a clean, editable CAD model my team can use in assemblies.
+                pipe, took caliper measurements (38.9 mm OD, 37.4 mm ID), and used AI to extract the centerline
+                geometry and run the calculations that estimate the mesh geometry, which I then used to model the
+                part in SolidWorks for my team to use in assemblies.
               </p>
             </div>
 
