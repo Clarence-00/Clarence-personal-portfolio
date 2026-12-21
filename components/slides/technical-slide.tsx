@@ -4,6 +4,7 @@ import { Card, IconBadge, Slide } from "./slide"
 
 import testHarnessFront from "@/public/images/Technical/test-harness-front.png"
 import testHarnessBack from "@/public/images/Technical/test-harness-back.png"
+import testHarnessV2 from "@/public/images/Technical/test-harness-v2.png"
 
 import exhaustChassisRear from "@/public/images/Technical/exhaust-chassis-rear.png"
 import exhaustEngineAssembly from "@/public/images/Technical/exhaust-engine-assembly.png"
@@ -64,9 +65,9 @@ const hprcProjects: Project[] = [
   {
     title: "Test Harness Version 2",
     description:
-      "Version 2 of the harness, shown in grey, uses square yoke arms to hold the gimbal's side axes, with a stepper motor on each arm and the flight computer in the center.",
-    image: testHarnessFront,
-    alt: "Version 2 of the gimbal test harness with square grey yoke arms.",
+      "Version 2 of the harness, shown in grey, uses square yoke arms to hold the gimbal's side axes, with a stepper motor on each arm and the flight computer in the center. After building out the first draft, I decided to move to this version instead of keeping it: the square frame and yoke arms are simpler to model and build, and give the flight computer a sturdier, more direct mount.",
+    image: testHarnessV2,
+    alt: "Version 2 of the gimbal test harness: a square frame holding the flight computer between two stepper motors on grey yoke arms, on a flat base plate above the yaw stage.",
   },
 ]
 
