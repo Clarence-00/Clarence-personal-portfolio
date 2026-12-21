@@ -1,9 +1,9 @@
 import Image, { type StaticImageData } from "next/image"
-import { Layers, Sparkles, Wrench } from "lucide-react"
+import { ExternalLink, Layers, Palette, Sparkles, Wrench } from "lucide-react"
 import { Card, IconBadge, Slide } from "./slide"
 
-import gimbalV2Assembly from "@/public/images/Technical/gimbal-v2-assembly.png"
-import gimbalV2YawExploded from "@/public/images/Technical/gimbal-v2-yaw-exploded.png"
+import testHarnessFront from "@/public/images/Technical/test-harness-front.png"
+import testHarnessBack from "@/public/images/Technical/test-harness-back.png"
 
 import exhaustChassisRear from "@/public/images/Technical/exhaust-chassis-rear.png"
 import exhaustEngineAssembly from "@/public/images/Technical/exhaust-engine-assembly.png"
@@ -11,6 +11,11 @@ import exhaustphoto3 from "@/public/images/Technical/exhaust-photo3.png"
 
 import phoneStandPhoto from "@/public/images/Technical/phone-stand.jpg"
 import qrCodePhoto from "@/public/images/Technical/qr-code.jpg"
+import phoneStandCad from "@/public/images/Technical/phone-stand-cad.png"
+import canHolderCad from "@/public/images/Technical/can-holder-cad.png"
+import patioPostSpindle from "@/public/images/Technical/patio-post-spindle.png"
+import patioPostNewel from "@/public/images/Technical/patio-post-newel.png"
+import gdSiteHeader from "@/public/images/Technical/gd-site-header.jpg"
 import fsaeTeamPhoto from "@/public/images/Technical/fsae-car.jpg"
 
 import scan2cadScanViews from "@/public/images/Technical/scan2cad-scan-views.webp"
@@ -25,24 +30,47 @@ const teams = [
   { id: "fsae", name: "Formula SAE", detail: "Drivetrain subteam & Exhaust Lead" },
 ]
 
-const hprcProjects = [
+type ProjectImage = { src: StaticImageData; alt?: string; contain?: boolean }
+type Project = {
+  title: string
+  description: string
+  image?: StaticImageData
+  alt?: string
+  /** Several images shown together (replaces `image`). */
+  images?: ProjectImage[]
+  /** Show the images full width above the text instead of beside it. */
+  wide?: boolean
+}
+
+const hprcProjects: Project[] = [
   {
-    title: "Gimbal v2 Assembly",
+    title: "3-Axis Gimbal Test Harness",
     description:
-      "CAD model of the experimental GNC gimbal, version 2: the flight computer sits on a two-axis pivot driven by two stepper motors on side brackets through color-coded linkage arms, and the whole gimbal now rides on a stepper-driven yaw turntable.",
-    image: gimbalV2Assembly,
-    alt: "CAD render of the Gimbal v2 assembly: a flight computer board between two stepper motors on teal brackets, linked by red, green and blue arms, mounted on an orange plate above a blue yaw platter and black base.",
+      "A prototype test harness I designed in SolidWorks for the High Power Rocketry Club. It holds a flight computer on a motorized 3-axis gimbal (360° yaw, ±30° pitch/roll) so the team can ground-test the flight computer and its sensors by simulating rocket motion on the bench. Shown from the front and the back.",
+    wide: true,
+    images: [
+      {
+        src: testHarnessFront,
+        contain: true,
+        alt: "Front view of the 3-axis gimbal test harness: a flight computer in a gimbal ring between two stepper motors on grey yoke arms, on a rotating base.",
+      },
+      {
+        src: testHarnessBack,
+        contain: true,
+        alt: "Back view of the 3-axis gimbal test harness showing the grey yoke arms, stepper motors, gimbal rings, sensor boards and the yaw stepper motor under the base.",
+      },
+    ],
   },
   {
-    title: "Exploded Yaw Stage",
+    title: "Test Harness Version 2",
     description:
-      "Exploded view of the yaw turntable under the gimbal, showing how it goes together: the top platter, a large ring gear driven by a small pinion on a stepper motor, the motor's mounting bracket, the bearing, and the base housing.",
-    image: gimbalV2YawExploded,
-    alt: "Exploded CAD view of the gimbal's yaw stage: a blue platter, an orange ring gear with a red pinion, a green motor bracket, a stepper motor, a bearing ring, and a black base.",
+      "Version 2 of the harness, shown in grey, uses square yoke arms to hold the gimbal's side axes, with a stepper motor on each arm and the flight computer in the center.",
+    image: testHarnessFront,
+    alt: "Version 2 of the gimbal test harness with square grey yoke arms.",
   },
 ]
 
-const fsaeProjects = [
+const fsaeProjects: Project[] = [
   {
     title: "WPI Formula SAE Team",
     description:
@@ -154,20 +182,98 @@ function ScanToCadFigure({ images, caption }: { images: FigureImage[]; caption: 
   )
 }
 
-const printingProjects = [
+const printingProjects: Project[] = [
   {
     title: "Custom Phone Stand",
     description:
-      "I designed this phone stand myself in CAD, sizing the cradle and lip around my phone in its case and shaping the curved back support to hold it at a comfortable viewing angle. I then sliced the model, tuned the print settings, and 3D printed it, testing the fit and stability before calling it finished.",
-    image: phoneStandPhoto,
+      "A phone stand I designed in CAD around my phone and case, with a cradle, a lip and a curved back support that holds it at a comfortable viewing angle. I sliced it, tuned the print settings and 3D printed it, shown here as the CAD model and the finished print.",
+    images: [
+      { src: phoneStandCad, contain: true, alt: "CAD model of the custom phone stand holding a phone." },
+      { src: phoneStandPhoto, alt: "The 3D printed phone stand." },
+    ],
   },
   {
     title: "3D Printed QR Code",
     description:
-      "I designed a QR code that links to this portfolio site in SolidWorks and 3D printed it in two colors, with black code on a white base so it scans reliably. I made a framed version and a slimmer card version, so I can carry one around and let people pull up my work on their phone.",
+      "A QR code that links to this portfolio, designed in SolidWorks and printed in two colors (black code on a white base) so it scans reliably. I made a framed version and a slimmer card version to carry around.",
     image: qrCodePhoto,
   },
+  {
+    title: "Side Project: Patio Post Replacements",
+    description:
+      "Some of the wooden posts on the front of my patio have broken off. I recreated two of them in CAD from real measurements, with the goal of 3D printing the pieces and joining them to replace the missing ones. The models are finished, but I haven't sliced or printed them yet.",
+    images: [
+      { src: patioPostSpindle, contain: true, alt: "CAD model of a tapered wooden patio spindle with square ends." },
+      { src: patioPostNewel, contain: true, alt: "CAD model of a wooden patio post with a turned section and a square base." },
+    ],
+  },
+  {
+    title: "Side Project: Pantry Can Holder",
+    description:
+      "A holder for canned food that mounts to a drawer in my pantry. I modeled it from real measurements of the drawer and cans so it would fit. It is designed but I haven't printed it yet.",
+    image: canHolderCad,
+    alt: "CAD model of a can holder with two cans, mounted under a shelf inside a cabinet.",
+  },
 ]
+
+function ProjectMedia({ project, flip }: { project: Project; flip: boolean }) {
+  const frame = `relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-sm`
+  if (project.images) {
+    return (
+      <div className={`${project.wide ? "grid gap-4 md:grid-cols-2" : `${frame} grid grid-cols-2 gap-2 bg-white p-2`} ${flip ? "md:order-2" : ""}`}>
+        {project.images.map((img, j) => (
+          <div key={j} className={`relative overflow-hidden ${project.wide ? "aspect-[4/3] rounded-2xl border border-border bg-white shadow-sm" : ""}`}>
+            <Image
+              src={img.src}
+              alt={img.alt ?? project.title}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className={img.contain ? "object-contain p-2" : "object-cover"}
+            />
+          </div>
+        ))}
+      </div>
+    )
+  }
+  if (project.image) {
+    return (
+      <div className={`${frame} ${flip ? "md:order-2" : ""}`}>
+        <Image src={project.image} alt={project.alt ?? project.title} fill className="object-cover" />
+      </div>
+    )
+  }
+  return (
+    <div className={`flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-ink/25 bg-beige-cream text-sm text-grey ${flip ? "md:order-2" : ""}`}>
+      Image placeholder
+    </div>
+  )
+}
+
+function ProjectList({ projects }: { projects: Project[] }) {
+  return (
+    <div className="mt-8 flex flex-col gap-10">
+      {projects.map((project, i) =>
+        project.wide ? (
+          <div key={i} className="flex flex-col gap-5">
+            <ProjectMedia project={project} flip={false} />
+            <div className="max-w-3xl">
+              <h3 className="font-display text-xl font-semibold text-ink">{project.title}</h3>
+              <p className="mt-2 text-grey">{project.description}</p>
+            </div>
+          </div>
+        ) : (
+          <div key={i} className="grid items-center gap-6 md:grid-cols-2">
+            <ProjectMedia project={project} flip={i % 2 === 1} />
+            <div>
+              <h3 className="font-display text-xl font-semibold text-ink">{project.title}</h3>
+              <p className="mt-2 text-grey">{project.description}</p>
+            </div>
+          </div>
+        ),
+      )}
+    </div>
+  )
+}
 
 export function TechnicalSlide() {
   return (
@@ -178,32 +284,70 @@ export function TechnicalSlide() {
       title="Projects & Engineering"
     >
       <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-        {/* Left Card: Engineering Team Involvement */}
-        <Card>
-          <div className="flex items-start gap-4">
-            <IconBadge>
-              <Wrench className="size-5" />
-            </IconBadge>
-            <div className="flex-1">
+        {/* Left column: compact team card + personal project */}
+        <div className="flex flex-col gap-4 md:gap-5">
+          <Card className="p-4 md:p-5">
+            <div className="flex items-center gap-3">
+              <IconBadge>
+                <Wrench className="size-5" />
+              </IconBadge>
               <h3 className="font-display text-lg font-semibold text-ink">
                 Engineering Team Involvement
               </h3>
-              <ul className="mt-3 flex flex-col gap-3">
-                {teams.map((team) => (
-                  <li key={team.id}>
-                    <a
-                      href={`#${team.id}`}
-                      className="block h-full rounded-xl border border-border bg-beige/60 p-4 transition-colors hover:border-ink hover:bg-beige focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-strong"
-                    >
-                      <p className="font-medium text-ink">{team.name}</p>
-                      <p className="mt-1 text-sm text-grey">{team.detail}</p>
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
-          </div>
-        </Card>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {teams.map((team) => (
+                <li key={team.id}>
+                  <a
+                    href={`#${team.id}`}
+                    className="block h-full rounded-xl border border-border bg-beige/60 p-3 transition-colors hover:border-ink hover:bg-beige focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-strong"
+                  >
+                    <p className="text-sm font-medium text-ink">{team.name}</p>
+                    <p className="mt-1 text-xs text-grey">{team.detail}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Card>
+
+          <Card className="flex flex-1 flex-col p-4 md:p-5">
+            <div className="flex items-center gap-3">
+              <IconBadge>
+                <Palette className="size-5" />
+              </IconBadge>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-ink">Personal Project</h3>
+                <p className="text-xs text-grey">Gourmandise Danielle website</p>
+              </div>
+            </div>
+            <a
+              href="https://gourmandisedanielle.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative mt-3 block aspect-[5/3] overflow-hidden rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-strong"
+            >
+              <Image
+                src={gdSiteHeader}
+                alt="Header of the Gourmandise Danielle website: the title, a short intro and photos of a mango entremet and assorted tartelettes."
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top"
+              />
+            </a>
+            <p className="mt-3 text-sm text-grey">
+              A photo gallery I designed and built for a custom-cake and French pâtisserie business, where visitors can browse cakes by category and flavor.
+            </p>
+            <a
+              href="https://gourmandisedanielle.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-4 hover:text-grey"
+            >
+              gourmandisedanielle.com
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+            </a>
+          </Card>
+        </div>
 
         <div className="flex flex-col gap-4 md:gap-5">
           {/* Right Card: Interactive 3D Printing Workflows Button */}
@@ -218,10 +362,10 @@ export function TechnicalSlide() {
                 </IconBadge>
                 <div className="flex-1">
                   <h3 className="font-display text-lg font-semibold text-ink">
-                    3D Printing Workflows
+                    3D Prints &amp; Models
                   </h3>
                   <p className="mt-1 text-sm text-grey">
-                    Things I've designed and 3D printed
+                    3D prints and other models I&apos;ve worked on
                   </p>
                 </div>
               </div>
@@ -274,25 +418,7 @@ export function TechnicalSlide() {
         {/* High Power Rocketry Club Section with Gimbal Photos */}
         <section id="hprc" className="scroll-mt-32">
           <h2 className="font-display text-3xl font-semibold text-ink">High Power Rocketry Club</h2>
-          <div className="mt-8 flex flex-col gap-10">
-            {hprcProjects.map((project, i) => (
-              <div key={i} className="grid items-center gap-6 md:grid-cols-2">
-                {project.image ? (
-                  <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-sm ${i % 2 ? "md:order-2" : ""}`}>
-                    <Image src={project.image} alt={project.alt ?? project.title} fill className="object-cover" />
-                  </div>
-                ) : (
-                  <div className={`flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-ink/25 bg-beige-cream text-sm text-grey ${i % 2 ? "md:order-2" : ""}`}>
-                    Image placeholder {i + 1}
-                  </div>
-                )}
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-ink">{project.title}</h3>
-                  <p className="mt-2 text-grey">{project.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProjectList projects={hprcProjects} />
 
           {/* Interactive Gimbal v2 model (static file in /public; relative URL so it works under a GitHub Pages base path) */}
           <div id="gimbal-viewer" className="mt-12 scroll-mt-32">
@@ -322,25 +448,7 @@ export function TechnicalSlide() {
         {/* Formula SAE Section with Exhaust Photos */}
         <section id="fsae" className="scroll-mt-32">
           <h2 className="font-display text-3xl font-semibold text-ink">Formula SAE</h2>
-          <div className="mt-8 flex flex-col gap-10">
-            {fsaeProjects.map((project, i) => (
-              <div key={i} className="grid items-center gap-6 md:grid-cols-2">
-                {project.image ? (
-                  <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-sm ${i % 2 ? "md:order-2" : ""}`}>
-                    <Image src={project.image} alt={project.alt ?? project.title} fill className="object-cover" />
-                  </div>
-                ) : (
-                  <div className={`flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-ink/25 bg-beige-cream text-sm text-grey ${i % 2 ? "md:order-2" : ""}`}>
-                    Image placeholder {i + 1}
-                  </div>
-                )}
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-ink">{project.title}</h3>
-                  <p className="mt-2 text-grey">{project.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ProjectList projects={fsaeProjects} />
 
           {/* FSAE AI Integration: Scan-to-CAD exhaust header */}
           <article id="scan-to-cad" className="mt-16 flex scroll-mt-32 flex-col gap-10">
@@ -404,26 +512,9 @@ export function TechnicalSlide() {
 
         {/* 3D Printing Workflows Section */}
         <section id="3d-printing" className="scroll-mt-32">
-          <h2 className="font-display text-3xl font-semibold text-ink">3D Printing Workflows</h2>
-          <div className="mt-8 flex flex-col gap-10">
-            {printingProjects.map((project, i) => (
-              <div key={i} className="grid items-center gap-6 md:grid-cols-2">
-                {project.image ? (
-                  <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-sm ${i % 2 ? "md:order-2" : ""}`}>
-                    <Image src={project.image} alt={project.title} fill className="object-cover" />
-                  </div>
-                ) : (
-                  <div className={`flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-ink/25 bg-beige-cream text-sm text-grey ${i % 2 ? "md:order-2" : ""}`}>
-                    Image placeholder {i + 1}
-                  </div>
-                )}
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-ink">{project.title}</h3>
-                  <p className="mt-2 text-grey">{project.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <h2 className="font-display text-3xl font-semibold text-ink">3D Prints &amp; Models</h2>
+          <p className="mt-2 max-w-3xl text-grey">A few things I&apos;ve 3D printed, plus other models I&apos;ve designed in CAD.</p>
+          <ProjectList projects={printingProjects} />
         </section>
       </div>
     </Slide>

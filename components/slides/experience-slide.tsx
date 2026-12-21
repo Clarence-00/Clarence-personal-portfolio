@@ -28,11 +28,11 @@ const roles = [
     id: "jcc",
     icon: Waves,
     organization: "JCC Greater Boston",
-    role: "Lifeguard & Swim Instructor",
-    description: "Ensured pool safety, supervised swimmers of all age groups, and taught structured swim lessons to build water confidence and skills.",
+    role: "Lifeguard",
+    description: "Lifeguarding since November 2026: following pool opening and closing procedures and testing water chemistry to keep swimmers safe.",
     items: [
       {
-        description: "Ensured pool safety, supervised swimmers of all age groups, and taught structured swim lessons to build water confidence and skills.",
+        description: "Since November 2026 I've been a lifeguard at the JCC Greater Boston in Newton, MA. I follow the pool's opening and closing procedures for daily operations, and I test and monitor the water chemistry (pH and chlorine levels) so the pool stays safe for swimmers.",
         image: null,
         alt: "JCC Greater Boston lifeguard and instruction experience",
       },
