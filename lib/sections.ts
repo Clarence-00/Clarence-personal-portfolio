@@ -135,13 +135,14 @@ export const sections: SiteSection[] = [
     id: "3d-printing",
     page: "/technical",
     anchor: "3d-printing",
-    title: "3D Printing Workflows",
+    title: "3D Prints & Models",
     summary:
-      "A custom phone stand and a two-color 3D printed QR code that links to this site.",
+      "A 3D printed phone stand and QR code, plus side-project models: patio post replacements and a pantry can holder.",
     keywords: [
       "3d", "3d printing", "3d print", "printing", "printer", "print", "printed",
       "additive", "additive manufacturing", "slicing", "slicer", "filament",
       "prototype", "prototyping", "phone stand", "stand", "qr", "qr code",
+      "patio", "post", "posts", "railing", "can holder", "pantry", "side project", "model", "models",
     ],
   },
 
@@ -174,13 +175,13 @@ export const sections: SiteSection[] = [
     id: "jcc",
     page: "/experience",
     anchor: "jcc",
-    title: "JCC Greater Boston: Lifeguard & Swim Instructor",
+    title: "JCC Greater Boston: Lifeguard",
     summary:
-      "Kept the pool safe, supervised swimmers of all ages, and taught swim lessons.",
+      "Lifeguard since November 2026: follows pool opening and closing procedures and tests the water chemistry (pH and chlorine).",
     keywords: [
       "jcc", "boston", "greater boston", "lifeguard", "lifeguarding", "safety",
-      "pool", "swim", "swimming", "instructor", "lessons", "teach", "teaching",
-      "kids", "children", "first aid", "cpr",
+      "pool", "swim", "swimming", "water chemistry", "ph", "chlorine",
+      "first aid", "cpr",
     ],
   },
   {
@@ -215,12 +216,12 @@ export const sections: SiteSection[] = [
     id: "interests",
     page: "/interests",
     title: "Interests & Activities",
-    summary: "Track and field, springboard diving, basketball, and guitar.",
+    summary: "Basketball, track and field, web development, video making, guitar, soccer, and playing pool.",
     keywords: [
       "interests", "hobbies", "hobby", "free time", "fun", "activities",
       "athletics", "athlete", "sports", "sport", "track", "track and field",
-      "varsity", "running", "springboard", "diving", "basketball", "guitar",
-      "music", "instrument",
+      "varsity", "running", "basketball", "guitar", "soccer", "pool", "billiards",
+      "web development", "video", "video making", "music", "instrument",
     ],
   },
 

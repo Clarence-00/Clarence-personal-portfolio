@@ -1,7 +1,19 @@
-import { Guitar, Trophy } from "lucide-react"
-import { Card, IconBadge, Slide } from "./slide"
+import type { ComponentType, SVGProps } from "react"
+import { Clapperboard, Code, Footprints, Guitar } from "lucide-react"
+import { BasketballIcon, PoolBallIcon, SoccerBallIcon } from "@/components/sport-icons"
+import { IconBadge, Slide } from "./slide"
 
-const athletics = ["Track and Field", "Springboard Diving", "Basketball"]
+type Icon = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>
+
+const interests: { label: string; icon: Icon }[] = [
+  { label: "Basketball", icon: BasketballIcon },
+  { label: "Track and Field", icon: Footprints },
+  { label: "Web Development", icon: Code },
+  { label: "Video Making", icon: Clapperboard },
+  { label: "Guitar", icon: Guitar },
+  { label: "Soccer", icon: SoccerBallIcon },
+  { label: "Playing Pool", icon: PoolBallIcon },
+]
 
 export function InterestsSlide() {
   return (
@@ -11,44 +23,19 @@ export function InterestsSlide() {
       eyebrow="Interests & Activities"
       title="Interests"
     >
-      <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-        <Card className="flex flex-col gap-6">
-          <div className="flex items-start gap-4">
-            <IconBadge tone="ink">
-              <Trophy className="size-5" />
+      <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+        {interests.map(({ label, icon: Icon }) => (
+          <li
+            key={label}
+            className="flex items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4"
+          >
+            <IconBadge>
+              <Icon className="size-5" />
             </IconBadge>
-            <div>
-              <h3 className="font-display text-2xl font-semibold text-ink">
-                Athletics
-              </h3>
-            </div>
-          </div>
-          <ul className="flex flex-col gap-3">
-            {athletics.map((sport) => (
-              <li
-                key={sport}
-                className="flex items-center justify-between rounded-xl bg-beige px-5 py-4"
-              >
-                <span className="font-medium text-ink">{sport}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-
-        <Card className="flex items-start gap-4">
-          <IconBadge>
-            <Guitar className="size-5" />
-          </IconBadge>
-          <div>
-            <h3 className="font-display text-xl font-semibold text-ink">
-              Guitar
-            </h3>
-            <p className="mt-1 text-pretty leading-relaxed text-grey">
-              Playing the guitar is how I unwind and stay creative.
-            </p>
-          </div>
-        </Card>
-      </div>
+            <span className="font-medium text-ink">{label}</span>
+          </li>
+        ))}
+      </ul>
     </Slide>
   )
 }
